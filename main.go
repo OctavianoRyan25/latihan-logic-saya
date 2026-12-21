@@ -205,7 +205,8 @@ func ValidParentheses(str string) bool {
 	stack := []rune{}
 
 	for _, v := range str {
-		if match, isClosing := pairing[v]; isClosing {
+		if match, ok := pairing[v]; ok {
+			// cek top stack apakah match dengan parentheses current
 			if len(stack) > 0 && stack[len(stack)-1] == match {
 				stack = stack[:len(stack)-1] // pop
 			} else {
@@ -402,6 +403,20 @@ func reverse(in int) int {
 	return result
 }
 
+// Fibonacci
+func Fibonacci(args int) []int {
+	init1, init2 := 0, 1
+	res := make([]int, 0)
+	res = append(res, init1, init2)
+
+	i := 0
+	for res[i]+res[i+1] < args {
+		res = append(res, res[i]+res[i+1])
+		i++
+	}
+	return res
+}
+
 // ==========================================
 // MAIN (TESTING AREA)
 // ==========================================
@@ -424,6 +439,16 @@ func main() {
 	fmt.Println(RomanToInt("XIX"))
 	fmt.Println(RomanToInt("XXX"))
 	fmt.Println(RomanToInt("MMXXVI"))
+
+	fmt.Println("--- Fibonacci ---")
+	fmt.Println(Fibonacci(100))
+
+	initialvar := 10
+	ptr1 := &initialvar
+	ptr2 := &ptr1
+
+	// pointer -> alamat memori dari initialvar 
+	fmt.Println(&initialvar, ptr1, *ptr1, *ptr2, **ptr2)
 
 	// Uncomment blok di bawah untuk menguji fungsi lainnya:
 	/*
