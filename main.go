@@ -2,10 +2,12 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 )
 
 // ==========================================
@@ -173,6 +175,41 @@ func (s *Stack) Pop() {
 
 func (s *Stack) Print() {
 	fmt.Println(s.elements...)
+}
+
+// Queue
+type Queue struct {
+	Data []int
+	Mu   sync.Mutex
+}
+
+func NewQueue() *Queue {
+	return &Queue{
+		Data: make([]int, 0),
+	}
+}
+
+func (q *Queue) Enqueue(i int) {
+	q.Mu.Lock()
+	defer q.Mu.Unlock()
+	q.Data = append(q.Data, i)
+	fmt.Println("Berhasil push queue", q.Data)
+}
+
+func (q *Queue) Dequeue() {
+	if len(q.Data) < 1 {
+		fmt.Println("Queue Kosong")
+	}
+	q.Mu.Lock()
+	defer q.Mu.Unlock()
+	q.Data = q.Data[1:len(q.Data)]
+	fmt.Println("Berhasil pop queue")
+}
+
+func (q *Queue) Print() {
+	for i := 0; i < len(q.Data); i++ {
+		fmt.Print(q.Data[i], "\n")
+	}
 }
 
 // ==========================================
@@ -417,17 +454,45 @@ func Fibonacci(args int) []int {
 	return res
 }
 
+// Plus One
+func plusOne(digits []int) []int {
+	convert := 0
+	for i, v := range digits {
+		convert = convert + int(math.Pow(10, float64(len(digits)-i-1)))*int(v)
+		fmt.Println(convert)
+	}
+	convert += 1
+	fmt.Println(convert)
+	res := make([]int, 0)
+	cihuy := strconv.Itoa(convert)
+	for _, v := range cihuy {
+		conv, _ := strconv.Atoi(string(v))
+		res = append(res, conv)
+	}
+	return res
+}
+
 // ==========================================
 // MAIN (TESTING AREA)
 // ==========================================
 
 func main() {
 	// --- Test Stack ---
+	fmt.Println("--- Stack ---")
 	stacks := NewStack()
 	stacks.Push(10)
 	stacks.Push(20)
 	stacks.Pop()
 	stacks.Print()
+
+	fmt.Println("--- Queue ---")
+	queue := NewQueue()
+	queue.Enqueue(10)
+	queue.Enqueue(20)
+	queue.Enqueue(30)
+	queue.Enqueue(40)
+	queue.Dequeue()
+	queue.Print()
 
 	fmt.Println("--- Anagrams ---")
 	fmt.Println(findAnagrams("cbaebabacd", "abc"))
@@ -447,8 +512,10 @@ func main() {
 	ptr1 := &initialvar
 	ptr2 := &ptr1
 
-	// pointer -> alamat memori dari initialvar 
-	fmt.Println(&initialvar, ptr1, *ptr1, *ptr2, **ptr2)
+	// pointer -> alamat memori dari initialvar
+	fmt.Println(initialvar, &initialvar, ptr1, *ptr1, *ptr2, **ptr2)
+
+	fmt.Println(plusOne([]int{1, 2, 3}))
 
 	// Uncomment blok di bawah untuk menguji fungsi lainnya:
 	/*
