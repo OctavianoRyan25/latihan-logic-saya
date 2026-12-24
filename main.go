@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 )
 
 // ==========================================
@@ -472,6 +473,21 @@ func plusOne(digits []int) []int {
 	return res
 }
 
+// Bubble sort
+func BubbleSort(arr []int) []int {
+	start := time.Now()
+
+	for i := 0; i < len(arr)-1; i++ {
+		for j := 0; j < len(arr)-1; j++ {
+			if arr[j] > arr[j+1] {
+				arr[j], arr[j+1] = arr[j+1], arr[j]
+			}
+		}
+	}
+	fmt.Println(time.Since(start))
+	return arr
+}
+
 // ==========================================
 // MAIN (TESTING AREA)
 // ==========================================
@@ -516,6 +532,7 @@ func main() {
 	fmt.Println(initialvar, &initialvar, ptr1, *ptr1, *ptr2, **ptr2)
 
 	fmt.Println(plusOne([]int{1, 2, 3}))
+	fmt.Println(BubbleSort([]int{6, 6, 10, 2, 3, 7, 14}))
 
 	// Uncomment blok di bawah untuk menguji fungsi lainnya:
 	/*
